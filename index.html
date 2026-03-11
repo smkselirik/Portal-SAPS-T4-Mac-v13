@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Markah Peperiksaan - SMK Selirik 2026</title>
+    <style>
+        :root {
+            --royal-blue: #0A1B4A;
+            --gold: #D4AF37;
+            --light-blue-1: #E3F2FD;
+            --light-blue-2: #BBDEFB;
+            --text-main: #333;
+            --btn-blue: #1976D2;
+            --btn-hover: #1565C0;
+            --danger: #D32F2F;
+            --success: #2E7D32;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--light-blue-1), var(--light-blue-2));
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER ELEGANT */
+        header {
+            background-color: var(--royal-blue);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 20%),
+                repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(212, 175, 55, 0.05) 15px, rgba(212, 175, 55, 0.05) 30px);
+            color: var(--gold);
+            text-align: center;
+            padding: 20px 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        header img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header h2 {
+            margin: 5px 0 0 0;
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* CARD STYLE */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--royal-blue);
+            border-bottom: 2px solid var(--light-blue-2);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* FORM ELEMENTS */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"], select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        button {
+            background: var(--btn-blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: var(--btn-hover);
+        }
+
+        .btn-th {
+            background: var(--danger);
+            width: auto;
+            padding: 10px 15px;
+        }
+
+        .btn-th:hover {
+            background: #b71c1c;
+        }
+
+        .btn-success {
+            background: var(--success);
+            margin-top: 20px;
+        }
+
+        /* STUDENT ROW LAYOUT */
+        .student-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .student-name {
+            flex: 1 1 100%;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1 1 100%;
+            justify-content: flex-end;
+        }
+
+        .input-group input {
+            width: 80px;
+            text-align: center;
+        }
+
+        .grade-badge {
+            background: var(--light-blue-1);
+            color: var(--royal-blue);
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            min-width: 35px;
+            text-align: center;
+            border: 1px solid var(--light-blue-2);
+        }
+
+        /* DASHBOARD TABLE */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--light-blue-1);
+            color: var(--royal-blue);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btns button {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        .btn-edit { background: #f57c00; }
+        .btn-delete { background: var(--danger); }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: var(--royal-blue);
+            color: #fff;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 600px) {
+            .student-row {
+                flex-wrap: nowrap;
+            }
+            .student-name {
+                flex: 1;
+                margin-bottom: 0;
+            }
+            .input-group {
+                flex: 0 0 auto;
+            }
+            button {
+                width: auto;
+            }
+        }
+
+        #loading {
+            text-align: center;
+            color: var(--royal-blue);
+            font-weight: bold;
+            display: none;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.ibb.co/VYSKMXf1/Logo-Selirik.png" alt="Logo SMK Selirik">
+        <h1>SMK SELIRIK, KAPIT</h1>
+        <h2>Portal Peperiksaan Pertengahan 1 - Tahun 2026</h2>
+    </header>
+
+    <main>
+        <div id="login-section" class="card">
+            <h3>Log Masuk Guru</h3>
+            <div class="form-group">
+                <label>No. Kad Pengenalan:</label>
+                <input type="text" id="ic-input" placeholder="Contoh: 800101130101" pattern="\d*">
+            </div>
+            <button onclick="semakIC()">Semak ID</button>
+            <p id="login-error" style="color:red; display:none; margin-top:10px;">No. Kad Pengenalan tidak ditemui.</p>
+        </div>
+
+        <div id="selection-section" class="card" style="display:none;">
+            <h3 id="nama-guru-display">Selamat Datang</h3>
+            <div class="form-group">
+                <label>Pilih Subjek & Kelas:</label>
+                <select id="subject-select"></select>
+            </div>
+            <button onclick="muatDataPelajar()">Papar Senarai Pelajar</button>
+        </div>
+
+        <div id="loading">Memuat turun data pelajar... Sila tunggu.</div>
+
+        <div id="entry-section" class="card" style="display:none;">
+            <h3 id="current-class-display">Senarai Pelajar</h3>
+            <div id="student-list"></div>
+            <button class="btn-success" onclick="simpanDanHantarSemua()" style="width:100%;">Simpan & Hantar Semua</button>
+        </div>
+
+        <div id="dashboard-section" class="card">
+            <h3>Papan Pemuka: Rekod Kemasukan Anda</h3>
+            <div class="table-responsive">
+                <table id="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Tarikh/Masa</th>
+                            <th>Pelajar</th>
+                            <th>Kelas</th>
+                            <th>Subjek</th>
+                            <th>Markah</th>
+                            <th>Gred</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Hakcipta NDJE@Selirik, Kapit 2026
+    </footer>
+
+    <script>
+        // Data URL & Web App
+        const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR831uDWcPfxf9zOj-mekolv_DMkdsYRMdVsxoLcKqwL88z-tetvP57ti5wB5M2dYIXYVZf9eX7R6Q8/pub?gid=1615224868&single=true&output=csv";
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbztn63Bhbjl6EKwvVFadcYNY3jzA0Nuty-_veEYQBkLenytXxQWZY5h7GweO3maDLn0/exec";
+
+        // Kolum Mapping (Berdasarkan A=1, B=2, C=3...)
+        // Oleh kerana apps script akan masukkan ke kolum ini, kita sediakan nombor indeks kolum
+        const mapKolum = {
+            "BAHASA MELAYU": 5,        // E
+            "BAHASA INGGERIS": 9,      // I
+            "SEJARAH": 7,              // G
+            "MATEMATIK": 11,           // K
+            "PENDIDIKAN MORAL": 13,    // M
+            "PENDIDIKAN ISLAM": 15,    // O
+            "SAINS": 17,               // Q
+            "SAINS KOMPUTER": 35,      // AI
+            "REKA CIPTA": 23,          // W
+            "PENDIDIKAN SENI VISUAL": 19,// S
+            "KIMPALAN ARKA & GAS": 37, // AK
+            "BIOLOGY": 31,             // AE
+            "PHYSICS": 27,             // AA
+            "CHEMISTRY": 29,           // AC
+            "MATEMATIK TAMBAHAN": 33,  // AG
+            "BAHASA IBAN": 21,         // U
+            "PENGAJIAN PENIAGAAN": 25, // Y
+            "PENDIDIKAN JASMANI & KESIHATAN": 63 // BK
+        };
+
+        // Data Guru
+        const dataGuru = {
+            "850805135684": { nama: "NATALIE DAMIE ANAK JACOB ENGGAH", subjek: ["BAHASA INGGERIS 4ST1", "BAHASA INGGERIS 4A2", "BAHASA INGGERIS 4A4"] },
+            "800530125085": { nama: "ARNOLD JUNIOR AUGUSTINE", subjek: ["BAHASA INGGERIS 4SN"] },
+            "860129525618": { nama: "RUNA ANAK SANGGONG", subjek: ["BAHASA INGGERIS 4KAG", "BAHASA INGGERIS 4ST2"] },
+            "981014135899": { nama: "GEORGE CHONG", subjek: ["BAHASA INGGERIS 4A3", "BAHASA INGGERIS 4ST3"] },
+            "980627135299": { nama: "DARREN GILBERT ANAK KOH", subjek: ["BAHASA INGGERIS 4A1"] },
+            "860805526983": { nama: "GRAY ANAK JOWIM@JOWIN", subjek: ["SEJARAH 4ST2", "SEJARAH 4A3", "SEJARAH 4A4"] },
+            "911129136097": { nama: "AQKMAL HAZIM BIN MUD", subjek: ["SEJARAH 4ST3", "SEJARAH 4A2"] },
+            "871226525496": { nama: "KAREN MAWAS ANAK ARAH", subjek: ["SEJARAH 4ST1", "SEJARAH 4KAG", "SEJARAH 4A1"] },
+            "900620137707": { nama: "YONG KASI SIONG", subjek: ["SEJARAH 4SN"] },
+            "800718135867": { nama: "KONG CHUNG SHING", subjek: ["SAINS 4ST3", "SAINS 4A4"] },
+            "861122135080": { nama: "ALEXANRA ANAK ANDREW KANA", subjek: ["MATEMATIK TAMBAHAN 4SN"] },
+            "920312135206": { nama: "ANDREA AK RIWIK", subjek: ["SAINS KOMPUTER 4SN"] },
+            "961130135644": { nama: "ATHIASIA ANAK ENJANG", subjek: ["BAHASA MELAYU 4A1", "BAHASA MELAYU 4A2"] },
+            "970825016670": { nama: "BRENDA AIMA ANAK JOSHUA MARIYAM", subjek: ["SAINS 4KAG", "SAINS 4ST1", "BIOLOGY 4SN"] },
+            "860116525619": { nama: "MOHD CABERINI BIN LINANG", subjek: ["PENDIDIKAN SENI VISUAL 4A1", "PENDIDIKAN SENI VISUAL 4A3"] },
+            "880504525432": { nama: "CECELIA ANAK JANES", subjek: ["PENGAJIAN PENIAGAAN 4ST1"] }, // Typo in prompt fixed conceptually for mapping if needed
+            "920317036207": { nama: "CHE MOHD UDAIY BIN CHE ABDUL HADI", subjek: ["PHYSICS 4SN"] },
+            "930112135956": { nama: "CHRISTINA ADANG ANAK RAMA", subjek: ["BAHASA MELAYU 4SN", "BAHASA MELAYU 4A4"] },
+            "910722136085": { nama: "DESMOND ANAK LINGGI", subjek: ["BAHASA MELAYU 4KAG"] },
+            "840607135430": { nama: "DIANA ANAK LIMBI", subjek: ["SAINS 4A1", "SAINS 4ST2"] },
+            "990902135672": { nama: "ELLLSIE ANAK IRIN", subjek: ["REKA CIPTA 4ST2", "REKA CIPTA 4ST3"] },
+            "900811136926": { nama: "ENDON ANAK BAKAR", subjek: ["PENDIDIKAN MORAL 4ST1", "PENDIDIKAN MORAL 4A1", "PENDIDIKAN MORAL 4A4"] },
+            "010227130467": { nama: "GONZALES ANAK ABING", subjek: ["MATEMATIK 4SN", "MATEMATIK 4ST3", "MATEMATIK 4A1", "MATEMATIK 4A4", "MATEMATIK 4KAG"] },
+            "940628135710": { nama: "JACINTA ANAK BUDIT", subjek: ["SAINS 4A2"] },
+            "900219137495": { nama: "KENNY ANAK TAWAI", subjek: ["BAHASA MELAYU 4ST3"] },
+            "920826136695": { nama: "MOHAMAD ZAID BIN ZAIDI", subjek: ["KIMPALAN ARKA & GAS 4KAG"] },
+            "961018035889": { nama: "MOHAMAD FAZREEN BIN ZAINUDIN", subjek: ["PENDIDIKAN JASMANI & KESIHATAN 4ST2", "PENDIDIKAN JASMANI & KESIHATAN 4A4"] },
+            "790311135404": { nama: "NORA ANAK ENGKOL", subjek: ["BAHASA MELAYU 4ST2"] },
+            "930403135198": { nama: "NURUL SAMIZA BT ABANG", subjek: ["MATEMATIK 4ST1", "MATEMATIK 4A2", "MATEMATIK 4A3"] },
+            "840910135126": { nama: "SANTI ANAK THOMAS NANANG", subjek: ["BAHASA IBAN 4ST2"] },
+            "940318135694": { nama: "SIA KANG YEE", subjek: ["CHEMISTRY 4SN"] },
+            "941126135627": { nama: "STANLEY ANAK TUNGKU", subjek: ["PENDIDIKAN SENI VISUAL 4A2", "PENDIDIKAN SENI VISUAL 4A4"] },
+            "000628130602": { nama: "STEPHANIE ANAK HARWELL", subjek: ["PENDIDIKAN JASMANI & KESIHATAN 4A1", "PENDIDIKAN JASMANI & KESIHATAN 4KAG", "PENDIDIKAN MORAL 4ST3", "PENDIDIKAN MORAL 4A2", "PENDIDIKAN MORAL 4A3"] },
+            "910306135868": { nama: "STEPHANIE ANAK JUKY", subjek: ["SAINS 4A3"] },
+            "870404527095": { nama: "SYLVESTER ANAK ANTHONY GONG", subjek: ["REKA CIPTA 4ST1"] },
+            "930903136162": { nama: "TRACY DIANALEE ANAK MERANG", subjek: ["PENDIDIKAN MORAL 4SN", "PENDIDIKAN MORAL 4ST2", "PENDIDIKAN JASMANI & KESIHATAN 4ST3", "PENDIDIKAN JASMANI & KESIHATAN 4A3"] },
+            "730417055045": { nama: "WONG CHEE LOONG", subjek: ["MATEMATIK 4ST2"] },
+            "920820135958": { nama: "WONG CHU SING", subjek: ["BAHASA MELAYU 4ST1", "BAHASA MELAYU 4A3"] }
+        };
+
+        let currentGuru = null;
+        let currentSubjectFull = null;
+        let senaraiPelajarCSV = [];
+
+        // 1. Log Masuk
+        function semakIC() {
+            const ic = document.getElementById('ic-input').value.trim();
+            if (dataGuru[ic]) {
+                currentGuru = dataGuru[ic];
+                document.getElementById('login-error').style.display = 'none';
+                document.getElementById('login-section').style.display = 'none';
+                
+                document.getElementById('nama-guru-display').innerText = "Selamat Datang, Cikgu " + currentGuru.nama;
+                
+                const select = document.getElementById('subject-select');
+                select.innerHTML = "";
+                currentGuru.subjek.forEach(sub => {
+                    let opt = document.createElement('option');
+                    opt.value = sub;
+                    opt.textContent = sub;
+                    select.appendChild(opt);
+                });
+                
+                document.getElementById('selection-section').style.display = 'block';
+                renderDashboard();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        // 2. Fetch CSV & Tapis Kelas
+        async function muatDataPelajar() {
+            const subjekPilihan = document.getElementById('subject-select').value;
+            currentSubjectFull = subjekPilihan;
+            
+            // Ekstrak Kelas (Ambil perkataan terakhir)
+            const pecah = subjekPilihan.split(" ");
+            const namaKelas = pecah.pop(); // Contoh: 4ST1
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('entry-section').style.display = 'none';
+
+            try {
+                const respons = await fetch(CSV_URL);
+                const teks = await respons.text();
+                
+                // Parsing CSV Mudah
+                const barisCSV = teks.split('\n').map(row => row.split(','));
+                senaraiPelajarCSV = [];
+                
+                // Anggap Row 0 adalah Header. C = index 2 (Nama), D = index 3 (Kelas)
+                for (let i = 1; i < barisCSV.length; i++) {
+                    if (barisCSV[i].length > 3) {
+                        let nama = barisCSV[i][2].replace(/["\r]/g, '').trim();
+                        let kelas = barisCSV[i][3].replace(/["\r]/g, '').trim();
+                        
+                        if (kelas === namaKelas) {
+                            senaraiPelajarCSV.push({ nama: nama, kelas: kelas });
+                        }
+                    }
+                }
+
+                paparSenaraiPelajar(namaKelas);
+
+            } catch (err) {
+                alert("Ralat memuat turun data: " + err);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // 3. Papar Pelajar di DOM
+        function paparSenaraiPelajar(namaKelas) {
+            document.getElementById('current-class-display').innerText = currentSubjectFull;
+            const container = document.getElementById('student-list');
+            container.innerHTML = "";
+
+            if (senaraiPelajarCSV.length === 0) {
+                container.innerHTML = "<p>Tiada pelajar dijumpai untuk kelas " + namaKelas + ".</p>";
+            } else {
+                senaraiPelajarCSV.forEach((pelajar, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'student-row';
+                    
+                    row.innerHTML = `
+                        <div class="student-name">${index + 1}. ${pelajar.nama}</div>
+                        <div class="input-group">
+                            <input type="text" id="markah-${index}" class="mark-input" placeholder="0-100" oninput="kiraGred(${index})">
+                            <div class="grade-badge" id="gred-${index}">-</div>
+                            <button class="btn-th" onclick="setTH(${index})">TH</button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+            }
+            document.getElementById('entry-section').style.display = 'block';
+        }
+
+        // 4. Logik Gred
+        function kiraGred(index) {
+            const input = document.getElementById(`markah-${index}`);
+            let val = input.value.trim().toUpperCase();
+            const badge = document.getElementById(`gred-${index}`);
+            
+            if (val === 'TH') {
+                badge.innerText = 'TH';
+                return 'TH';
+            }
+            if (val === '') {
+                badge.innerText = '-';
+                return '';
+            }
+
+            let m = parseFloat(val);
+            let gred = 'G';
+            if (m >= 90) gred = 'A+';
+            else if (m >= 80) gred = 'A';
+            else if (m >= 70) gred = 'A-';
+            else if (m >= 65) gred = 'B+';
+            else if (m >= 60) gred = 'B';
+            else if (m >= 55) gred = 'C+';
+            else if (m >= 50) gred = 'C';
+            else if (m >= 45) gred = 'D';
+            else if (m >= 40) gred = 'E';
+            else if (m >= 0 && m < 40) gred = 'G';
+            else gred = '-';
+
+            badge.innerText = gred;
+            return gred;
+        }
+
+        function setTH(index) {
+            const input = document.getElementById(`markah-${index}`);
+            input.value = 'TH';
+            kiraGred(index);
+        }
+
+        // 5. Enter = Submit Automatik
+        document.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter' && document.activeElement.classList.contains('mark-input')) {
+                // Focus out dari input
+                document.activeElement.blur();
+                // Trigger butang hantar
+                simpanDanHantarSemua();
+            }
+        });
+
+        // 6. Simpan ke Google Sheet & LocalStorage
+        async function simpanDanHantarSemua() {
+            // Dapatkan subjek asas tanpa nama kelas untuk cari kolum mapping
+            const pecah = currentSubjectFull.split(" ");
+            const kelas = pecah.pop();
+            const subjekAsas = pecah.join(" ").trim();
+            const idKolum = mapKolum[subjekAsas];
+
+            if (!idKolum) {
+                alert("Ralat Pemetaan Kolum: Subjek " + subjekAsas + " tidak dijumpai dalam senarai kolum.");
+                return;
+            }
+
+            let janjiPenghantaran = [];
+            let rekodTempatan = JSON.parse(localStorage.getItem('rekodMarkah')) || [];
+
+            for (let i = 0; i < senaraiPelajarCSV.length; i++) {
+                let markah = document.getElementById(`markah-${i}`).value.trim().toUpperCase();
+                let gred = document.getElementById(`gred-${i}`).innerText;
+
+                if (markah !== "") {
+                    let payload = {
+                        nama: senaraiPelajarCSV[i].nama,
+                        kelas: kelas,
+                        markah: markah,
+                        gred: gred,
+                        kolum: idKolum
+                    };
+
+                    // Hantar ke Google Script
+                    let request = fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors', // elak isu CORS, walaupun response tidak dapat dibaca di frontend
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    janjiPenghantaran.push(request);
+
+                    // Simpan ke Local Storage untuk Dashboard
+                    let wujud = rekodTempatan.findIndex(r => r.nama === payload.nama && r.subjek === subjekAsas);
+                    let dataStoran = {
+                        masa: new Date().toLocaleString(),
+                        nama: payload.nama,
+                        kelas: payload.kelas,
+                        subjek: subjekAsas,
+                        markah: payload.markah,
+                        gred: payload.gred
+                    };
+
+                    if (wujud !== -1) {
+                        rekodTempatan[wujud] = dataStoran; // Kemaskini
+                    } else {
+                        rekodTempatan.push(dataStoran); // Baru
+                    }
+                }
+            }
+
+            if (janjiPenghantaran.length === 0) {
+                alert("Sila isi sekurang-kurangnya satu markah sebelum hantar.");
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            
+            // Tunggu semua hantaran selesai
+            await Promise.all(janjiPenghantaran);
+            
+            localStorage.setItem('rekodMarkah', JSON.stringify(rekodTempatan));
+            document.getElementById('loading').style.display = 'none';
+            alert("Berjaya! Markah telah dihantar dan disimpan.");
+            
+            renderDashboard();
+            
+            // Kosongkan form input
+            for (let i = 0; i < senaraiPelajarCSV.length; i++) {
+                document.getElementById(`markah-${i}`).value = "";
+                document.getElementById(`gred-${i}`).innerText = "-";
+            }
+        }
+
+        // 7. Dashboard Functions
+        function renderDashboard() {
+            const tbody = document.querySelector('#dashboard-table tbody');
+            tbody.innerHTML = "";
+            let rekodTempatan = JSON.parse(localStorage.getItem('rekodMarkah')) || [];
+            
+            if (rekodTempatan.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Tiada rekod disimpan di peranti ini lagi.</td></tr>";
+                return;
+            }
+
+            // Susun terbalik agar yang paling baru di atas
+            rekodTempatan.reverse().forEach((rekod, idx) => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${rekod.masa}</td>
+                    <td>${rekod.nama}</td>
+                    <td>${rekod.kelas}</td>
+                    <td>${rekod.subjek}</td>
+                    <td>${rekod.markah}</td>
+                    <td>${rekod.gred}</td>
+                    <td class="action-btns">
+                        <button class="btn-delete" onclick="hapusRekod(${idx})">Hapus</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function hapusRekod(idxReverse) {
+            if(confirm("Adakah anda pasti mahu memadam rekod ini dari paparan peranti ini? (Nota: Ini tidak memadam data di dalam Google Sheet utama)")) {
+                let rekodTempatan = JSON.parse(localStorage.getItem('rekodMarkah')) || [];
+                // Kerana kita gunakan reverse() masa render, cari index asal
+                let idxAsal = (rekodTempatan.length - 1) - idxReverse;
+                rekodTempatan.splice(idxAsal, 1);
+                localStorage.setItem('rekodMarkah', JSON.stringify(rekodTempatan));
+                renderDashboard();
+            }
+        }
+        
+        // Render dashboard semasa buka page jika ada data
+        renderDashboard();
+    </script>
+</body>
+</html>
